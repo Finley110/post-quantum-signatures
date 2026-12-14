@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact XMSS auth-path prefix-grinding frontier: saving s nodes shrinks leaf support to 2^(h-s), sharp reuse threshold",
+  "claim": "For a height-h XMSS/SPHINCS- tree (2^h leaves, n-byte nodes), grinding the signer counter until the leaf index lies in one fixed top-s-bit prefix subtree omits exactly the top s authentication nodes: exactly h-s auth nodes remain, saving exactly s*n signature bytes and s verifier fold hashes (net saving iff the counter field c satisfies c < s*n), at an exact grinding factor 2^s (exactly 2^t of the 2^(s+t) counter digests hit the prefix). The price is exact support shrinkage: usable leaves are exactly the prefix fiber of size 2^(h-s), leaf/one-time-key reuse is forced at 2^(h-s)+1 signatures and sharp (2^(h-s) distinct fiber leaves exist), with conservation 2^(h-s)*2^s = 2^h. Full support iff s=0 iff no saving: no free auth-path truncation. Frontier is strictly monotone in s, s is uniquely recovered from support size, endpoint s=h gives one leaf, empty auth path, grinding 2^h. Instances: (h,s,n)=(24,4,16) support 1048576, saving 64 B, grinding 16, 20 auth nodes; (32,8,16) support 16777216, saving 128 B, grinding 256, 24 auth nodes. 5-tuple for the h=24,s=4 witness relative to the unground tree: auth-path bytes 320 vs 384 (saving 64), verifier fold hashes 20 vs 24, grinding factor 16, support/reuse threshold 2^20, counter field c counted separately in the net-saving iff; FORS predicate: none (hypertree auth-path component only, no FORS tree omitted).",
+  "novelty": "New exact frontier combining auth-path size floor, grinding work, and leaf-reuse security in one conservation law. Credited Merkle-cap truncation stores cap roots and keeps full leaf support (storage price, no grinding, no support shrinkage); FORS+C last-tree omission grinds to omit a FORS tree and prices forgery risk under a stated predicate, not hypertree auth nodes or leaf support; stateless leaf-collision censuses fix the support and count collisions without an omission/saving tradeoff. Here omission is bought only by shrinking support, with exact fiber, forced-reuse threshold, sharpness witness, monotonicity, endpoint, and s-recovery classification, all with zero hypotheses beyond s<=h and n>0, core Lean imports [].",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures PR #1349: Exact Merkle-cap truncation frontier (credited)",
+      "relationship": "Cap truncation saves auth nodes by storing subtree roots at the verifier with full leaf support retained; it does not grind the leaf prefix, shrink support, or state a forced-reuse threshold. This result is the complementary grinding route and proves its exact support price."
+    },
+    {
+      "reference": "post-quantum-signatures PR #345: FORS+C last-tree omission dominance, exact z>=a dichotomy (credited)",
+      "relationship": "Grinding there omits a FORS authentication tree and is priced by the compressed FORS forgery predicate. Here grinding omits hypertree auth-path top nodes and is priced exactly by leaf-support shrinkage and one-time-key reuse, a different component and security quantity."
+    },
+    {
+      "reference": "post-quantum-signatures PR #1669: Stateless leaf-index collision census (open)",
+      "relationship": "Counts ordered collision pairs over a fixed leaf support. This theorem instead characterizes how the support itself shrinks under prefix grinding, when reuse becomes forced by pigeonhole, and that the threshold is sharp, jointly with byte/hash saving."
+    },
+    {
+      "reference": "post-quantum-signatures PR #825: Authentication-path optimality, Kraft defect, leaf-truncation saving cap (credited)",
+      "relationship": "Optimizes auth-path shape over tree profiles. This result fixes the perfect height-h tree and classifies the grinding omission frontier over s, including conservation support x grinding = 2^h and no-free-truncation dichotomy."
+    }
+  ],
+  "research_direction": "Exact size/security frontiers for hash-based signature components: auth-path omission, grinding work, leaf support and reuse thresholds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the track research-branch slugs (709), bricks index for post-quantum-signatures (628 credited), and GitHub open (590) plus merged (709) PR titles on 2026-12-14 for prefix grinding, auth-path omission, support shrinkage, cap truncation, FORS+C omission and leaf collision; nearest results are disclosed in prior_art. Search limits: titles, slugs and brick statements only, not full proof bodies of every open PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-authpath-prefix-grinding-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []: lean --trust=0 on the artifact source exits 0; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound only; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after three-way dedup (research slugs, bricks, open+merged PR titles), stated and proved the exact frontier in core Lean, verified with lean --trust=0 and axiom check, and prepared the submission record and artifact."
+  },
+  "limitations": "Component-level exact law for the auth-path omission mechanism only: grinding factor is the exact fiber count over the complete counter-digest space (random-oracle expectation 2^s), not a full EUF-CMA/QROM reduction; it does not price FORS/WOTS components, multi-target attacks, or verifier storage for the cached subtree path, and assumes the top s auth nodes are available to the verifier as a cached subtree path."
+}
