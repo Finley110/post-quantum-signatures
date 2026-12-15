@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Rook-placement OTS exact frontier vs leanXMSS byte budget: C(n,k)^2 k! capacity, C(rk,k) sharp exposure, k<=97 iff shorter (formal)",
+  "claim": "Rook-placement (partial-permutation / bipartite-matching) one-time signatures, Lean 4.36 formalization. A codeword is a placement of k non-attacking rooks on an n x n board, i.e. a k-matching in the complete bipartite graph K_{n,n}; the secret key holds one secret per potential edge (n^2 stored secrets) and signing reveals exactly the k edge secrets of the chosen placement. Theorem RookOTS.result proves jointly: (1) exact capacity C(n,k)^2 * k! for every n,k, by double counting ordered placements (each placement has exactly k! enumerations); (2) r-signature exposure at most C(rk,k): the union of r signatures reveals at most rk edge secrets and every forgeable placement is a k-subset of that union; (3) one signature forges only its own placement; (4) the exposure bound is sharp: r placements on pairwise disjoint diagonal row/column blocks (rk <= n) forge exactly C(rk,k) placements; (5) basis exchange fails already at n=3,k=2, so placements are common independent sets of the row and column partition matroids (matroid intersection), not bases of one matroid; (6) capacity is monotone in n and k=n recovers the n! permutation placements; (7) exact 128-bit menu points, each the least board size n for its k: (k,n) = (12,99), (16,50), (20,37), (27,32), revealing 12/16/20/27 edge secrets against 9801/2500/1369/1024 stored secrets; (8) 144-bit point (16,67), least n for k=16; (9) two signatures at k=16 forge at most C(32,16) <= 2^30 placements out of at least 2^128. Component (10) anchors the byte frontier to the pinned EthLib leanXMSS signature size EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE (1556 bytes, height-32 tree): at 16 bytes per revealed edge secret a rook signature is strictly shorter than a leanXMSS signature iff k <= 97 (exact threshold 97*16=1552 < 1556 <= 98*16), and every 128/144-bit menu point (k=12,16,20,27; e.g. the (16,50) point is a 256-byte signature with 16 verifier hashes) lies strictly inside that byte budget. This is a new disclosure-encoding family for hash-based one-time signatures with an exact capacity/exposure/reveal/stored-secrets frontier.",
+  "novelty": "No credited or open post-quantum-signatures submission treats rook placements, bipartite matchings, partial permutations as a one-time signature codebook, or matroid-intersection disclosure: keyword searches for rook/bipartite matching/matroid intersection/partial permutation over the credited slug ledger (709 slugs), the pnp bricks index (651 bricks, 0 matches for rook, matroid intersection, bipartite matching, transversal matroid), and GitHub open+merged PR titles return zero hits. Nearest neighbours are the open perfect-matching edge-disclosure OTS (matchings in the complete graph K_{2m}, capacity (2m-1)!!, product exposure law), the open matroid-basis OTS (basis-exchange families; rook placements provably fail basis exchange, component (5)), the open mapping OTS (unconstrained functions, capacity m^n, product exposure), and derangement/tournament permutation OTS (the k=n special case only). Classical rook theory counts placements on a board; that counting is not claimed as new in isolation. The packaged content is the one-time-signature frontier: exact capacity with the k! enumeration fiber, the sharp C(rk,k) r-exposure law with disjoint-block attainment, singleton forgery, the matroid-intersection exchange-failure classification, and the least-n 128/144-bit reveal-versus-stored-secrets menu, formalised in one theorem.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1853 (open): Perfect-matching edge-disclosure OTS exact frontier, (2m-1)!! capacity, r-exposure product prod min(2i+1,r)",
+      "relationship": "Matchings in the complete graph K_{2m} (perfect, general graph), not partial matchings in the bipartite board K_{n,n}. Capacity, exposure law (product vs C(rk,k)), and the reveal/stored menu all differ; rook placements with k<n have no analogue there."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1864 (open): Matroid-basis one-time signatures, exchange-distance and two-signature exposure frontier",
+      "relationship": "Codebooks are bases of one matroid satisfying basis exchange (FORS partition and HORS uniform matroids as special cases). Rook placements are common independent sets of two partition matroids and component (5) proves basis exchange fails at n=3,k=2, so this family is outside that theorem's scope."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1878 (open): Mapping OTS frontier, capacity m^n, forgeable product of revealed sets",
+      "relationship": "Unconstrained functions with independent coordinates. Rook placements impose simultaneous row and column injectivity, giving capacity C(n,k)^2 k! instead of a pure power and subset-counting exposure C(rk,k) instead of a coordinate product."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1815 (open): Derangement OTS exact frontier; tournament-ranking OTS PR #1840 (open)",
+      "relationship": "Permutation codebooks, which are exactly the k=n boundary of rook placements (component (6) recovers n!). The partial regime k<n, its stored-secrets menu, and the sharp exposure law are not treated there."
+    },
+    {
+      "reference": "Classical rook theory: placements of k non-attacking rooks on an n x n board counted by C(n,k)^2 k! (e.g. Riordan, An Introduction to Combinatorial Analysis, rook polynomials)",
+      "relationship": "Classical board counting, disclosed as known. It does not state a one-time-signature disclosure model, r-signature exposure bound or sharpness, singleton forgery, exchange failure, or least-n security menu; those signature-semantic quantities are the contribution here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited FORS/HORS families (fors-*, hors-few-time-forgery-law slugs in the research-branch ledger)",
+      "relationship": "FORS reveals one leaf per tree (partition matroid) and HORS a subset of secrets (uniform matroid). Rook disclosure couples two partitions at once (rows and columns), which is exactly the matroid-intersection structure separated by component (5)."
+    }
+  ],
+  "research_direction": "Combinatorial disclosure one-time signatures: exact capacity, exposure, and reveal/stored-secrets frontiers for structured codebooks.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 2026-12-15: credited slug ledger for post-quantum-signatures (709 slugs, no rook/bipartite-matching/matroid-intersection item), pnp bricks queries rook / matroid intersection / bipartite matching / transversal matroid (651 indexed bricks, 0 matches each; partial permutation returned only unrelated permutation-replay bricks), and GitHub title searches over open+merged PRs for rook, bipartite matching, matroid intersection, partition matroid, partial permutation one-time (0 hits each), plus nearest-neighbour titles perfect-matching #1853, matroid-basis #1864, mapping #1878, derangement #1815. The exposure law, sharpness construction, exchange-failure witness, menu points, and Lean formalization are original to this submission; board-placement counting is classical and disclosed as such. Classical source: Riordan, An Introduction to Combinatorial Analysis (rook placements on a board). Re-checked 2026-12-15 before this submission: GitHub title search rook returns only our own cap-closed reserve PR #1904; this submission supersedes that unsigned reserve and adds the leanXMSS byte-budget component (10) stated over the pinned EthLib declaration, after our PR #1689 was rejected invalid under the target rule (root statement over standard libraries only). No result is split across PRs: #1904 was never signed or judged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rook-placement-ots-leanxmss-byte-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/rook-placement-ots-leanxmss-byte-frontier.json --lean) on RookOTS.result; Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact capacity/exposure/sharpness proof, Lean formalization and local --trust=0 verification, with AI assistance. Classical rook-placement counting credited in prior_art."
+  },
+  "limitations": "Scope is the disclosure combinatorics of the rook-placement codebook: capacity, revealed-secret count, stored-secret count, and forgeable-placement counts after r signatures, in the model where a placement is forgeable iff all its edge secrets were revealed. It does not prove a hash-function security reduction (preimage resistance of unrevealed edge secrets, QROM bounds), does not compress the n^2 stored secrets or the public commitments, and does not treat few-time reuse beyond the exact exposure count, grinding, or EIP-7623 gas pricing of the signature bytes. Sharpness of the exposure bound needs rk <= n for disjoint blocks; for larger r the bound C(rk,k) still holds but attainment is not claimed. Menu points minimise board size n for fixed reveal count k; they are not claimed Pareto-optimal over all (n,k) beyond the stated least-n property and monotonicity. The leanXMSS comparison in component (10) is a byte-budget statement against the pinned XMSS_SIGNATURE_SIZE constant at 16 bytes per revealed secret; it is not a claim that a rook signature verifies under leanXMSS or matches its security level."
+}
