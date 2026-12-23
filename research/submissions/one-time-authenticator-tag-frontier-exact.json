@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "One-time authenticator exact tag frontier: impersonation forced iff t*r<k, substitution 1/t of consistent keys, sub-leanXMSS byte tag (formal)",
+  "claim": "One-time authenticator (Wegman-Carter/Shannon-Simmons) exact tag frontier, Lean 4.36 formalization, root statement with no self-definitions. A deterministic one-time authenticator has k keys, messages, and a tag function tau key message in a tag space of size t>0; verification accepts exactly the tag tau assigns. (1) Impersonation threshold iff: some tag is accepted by more than r keys for every tag function tau : Fin k -> Fin t iff t*r < k. The forward direction is exact averaging over tag fibers; sharpness is the residue tag function key mod t, whose every fiber has at most r keys when k <= t*r, so the threshold cannot be improved. (2) Substitution bound in exact counting form: for any consistent key set S (keys matching already observed signatures) and any new message x, some tag y satisfies |S| <= t * |{key in S : tau key x = y}|, i.e. at least a 1/t fraction of consistent keys accept one guessed tag, however many signatures were observed. (3) Byte frontier anchored to EthLib.Cryptography.Xmss.XMSS_SIGNATURE_SIZE (1556 bytes): a b-byte tag is strictly shorter than a leanXMSS signature iff b <= 1555, and at tag space 256^b the impersonation threshold is exactly 256^b * r < k. No hash-function, QROM, or computational security claim is made; this is the information-theoretic floor every one-time authenticator / OTS tag encoding must meet.",
+  "novelty": "GitHub search 2026-12-23 in MuncleUscles/post-quantum-signatures: 'AuthTag' 0 hits, slug paths on research 404; 'impersonation' 3 hits, all VCVio identification-with-aborts (merged #3238 impersonation frontier k/|Chal| iff one commitment answers k challenges, open #4256 completeness iff, merged #3952 Fiat-Shamir-with-aborts query conservation) -- pinned ID-scheme commitment/challenge counting, not a general deterministic tag function over keys/tags. 'authenticator tag' hits: closed unmerged #3032 one-time polynomial authenticator and open #4108 EthLib GHASH universal-hash linearity. Nearest neighbours disclosed in prior_art: #3032 (specific polynomial construction, exact fiber q, key recovery on reuse), #3238/#4256 (VCVio ID scheme), #4108 (GHASH algebra), closed #1177 Carter-Wegman index hashing, closed #1717 deniable-signature key fiber, open #2282 OTS pk/signature size tradeoff. None proves the general impersonation threshold iff plus substitution consistent-set bound for arbitrary deterministic tag functions. The Shannon/Simmons authentication bound is classical and disclosed; the exact iff threshold form, residue sharpness, consistent-set substitution form and pinned leanXMSS byte frontier bundle are formalized here. Different structural family from this pipeline's projective-plane/orthogonal-array/Mantel/rook incidence and extremal-graph codebooks: information-theoretic authentication counting, no codebook geometry.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed unmerged PR #3032 (one-time polynomial authenticator frontier)",
+      "relationship": "Specific polynomial authenticator over a field: one tag leaves exactly q keys, second distinct-message tag recovers the key. Here no algebraic construction: the general lower-bound frontier for every deterministic tag function (impersonation iff threshold, substitution fraction of any consistent set), which such constructions meet but do not state. Disclosed nearest neighbour, closed unmerged 2026-12-20."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #3238 and open PR #4256 (VCVio identification-with-aborts impersonation/completeness frontier); merged #3952 (Fiat-Shamir-with-aborts query conservation)",
+      "relationship": "Pinned VCVio ID scheme: impersonation k/|Chal| iff one commitment answers k challenges, and completeness of non-aborting responses. Here arbitrary deterministic one-time tag functions: some tag accepted by >r keys for all tau iff t*r<k, plus substitution bound on any consistent key set and sub-leanXMSS byte frontier. Different objects (commitment/challenge vs key/tag fibers), quantifiers and conclusion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #4108 (EthLib GHASH universal-hash linearity frontier)",
+      "relationship": "GHASH mul/ghash algebra identities for the polynomial authenticator hash. Here no GHASH algebra: general impersonation/substitution counting frontier for arbitrary tag functions."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #1177 (Carter-Wegman universal hashing for stateless index selection)",
+      "relationship": "Universal-hash family joint law/collision count for index selection. Here authentication-code impersonation/substitution counting over keys and tags; different objects, quantifiers and conclusion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #1717 (deniable-signature fiber frontier) and open PR #2282 (OTS pk/signature size tradeoff P*t<=u*S)",
+      "relationship": "Deniability key-fiber census and incidence-regular size tradeoff respectively. Here forgery-side tag fibers: threshold iff for a tag accepted by >r keys and substitution bound on consistent sets; no deniability or incidence regularity."
+    },
+    {
+      "reference": "Shannon (1949) / Simmons authentication-code bounds, classical",
+      "relationship": "Classical impersonation/substitution probability at least 1/|tag| disclosed as prior art; formalized here in exact counting form with iff threshold, residue sharpness witness, arbitrary consistent-set form and pinned leanXMSS byte frontier. No textbook statement is cited in the proof."
+    }
+  ],
+  "research_direction": "Information-theoretic one-time authentication: exact impersonation/substitution tag-size floors for OTS encodings.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Types.lean",
+        "title": "EthLib XMSS Types: XMSS_SIGNATURE_SIZE definition",
+        "authors": [
+          "ethereum/EthLib"
+        ],
+        "relationship": "Pinned definition XMSS_SIGNATURE_SIZE : UInt64 := 1556 (line 24) that the byte-frontier component of the root statement anchors to.",
+        "priority_evidence": "EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c pinned in post-quantum-signatures Policy v7 libraries."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Message_authentication_code",
+        "title": "Message authentication code (Wegman-Carter / Simmons bounds)",
+        "authors": [
+          "G. J. Simmons"
+        ],
+        "relationship": "Classical authentication-code impersonation/substitution lower bounds, disclosed as prior art; exact counting formalization here is independent.",
+        "priority_evidence": "Classical published theory."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-19 and re-scanned live 2026-12-23: GitHub search/issues repo:MuncleUscles/post-quantum-signatures AuthTag 0, impersonation 3 (VCVio #3238 merged/#4256 open/#3952 merged, disclosed), authenticator tag 2 (#3032 closed unmerged, #4108 GHASH open, disclosed), slug paths on research 404; novelty_index AuthTag --exclude-own 0 (2026-12-19); ledger grep 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/one-time-authenticator-tag-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/one-time-authenticator-tag-frontier-exact.json --lean) on AuthTag.result; Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, impersonation threshold/substitution/byte-frontier proof, Lean formalization."
+  },
+  "limitations": "Deterministic tag function with exactly one accepted tag per key-message pair; keys counted uniformly (exact counting form, no probability space). Randomized signing, multiple accepted tags, and computational/QROM security are out of scope. Byte component compares tag length b to the leanXMSS signature size; it does not claim a b-byte authenticator replaces leanXMSS."
+}
