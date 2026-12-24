@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact WOTS+C chain-recovery depth spectrum: leanXMSS total 59 and leanSPHINCS total 64 remaining steps, parallel depth exactly {1,2,3} (formal)",
+  "claim": "Exact WOTS+C chain-recovery depth spectrum for the pinned leanXMSS and leanSPHINCS verifiers, Lean 4.36 formalization, root statement with no self-definitions. The verifier walks 3 - e i further hash-chain steps on chain i (LeanXmss.Verification.recoverChain / Sphincs.Verification.recoverChain) for the encoding e it recovers. (1) leanXMSS: every encoding e with HashSig.digitSum e = LeanXmss.targetSum (133), in particular every output of LeanXmss.Codeword.decode, has total remaining steps exactly 59, some chain needing 0 further steps, and maximum remaining-step count over the 64 chains (the parallel recovery depth) exactly one of 1, 2, 3; every value 1, 2, 3 is attained by a target-sum encoding, so the depth spectrum is exactly {1,2,3} while total work is constant. (2) leanSPHINCS: every encoding e with HashSig.digitSum e = Sphincs.targetSum (128), in particular every output of Sphincs.TargetSum.decodeDigest, has total remaining steps exactly 64, some chain needing at most 1 further step, and maximum remaining-step count exactly one of 1, 2, 3, every value attained. No hash-collision, distributional, or timing claim is made; depth counts dependent chain steps only, not Keccak permutations inside a step.",
+  "novelty": "GitHub search 2026-12-24 in MuncleUscles/post-quantum-signatures: 'recovery depth spectrum' 1 hit (closed #385 SLH-DSA bundle spectrum, distinct), 'parallel chain recovery depth' 0, 'remaining steps codeword' 8 (nearest open #4471 subset-work attainability, closed #3915 counter search, distinct objects); novelty_index 'remaining steps spectrum'/'chain recovery depth'/'parallel chain recovery'/'recovery makespan' all 0 hits in track; ledger grep recovery-depth/depth-spectrum/remaining-step 0. Nearest neighbours disclosed in prior_art: closed unmerged #1572 verifier critical-path permutation depth (72-78/42-44 dependent Keccak permutations, whole-verifier), closed #3295 chain-walk parallel latency with r hash lanes, open #2297 barrier-layered width-depth rounds, closed #4118 WOTS+C level-profile digit-count ranges. None states the exact spectrum {1,2,3} of the maximum remaining chain-step count at both pinned target sums 133/128 together with constant totals 59/64, the forced zero/at-most-one chain, attainability of every depth, and the Codeword.decode/decodeDigest anchoring as one bundle.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed unmerged PR #1572 (verifier critical-path depth, dependent permutations)",
+      "relationship": "Whole-verifier dependent Keccak-permutation depth ranges 72-78 (leanSPHINCS) and 42-44 (leanXMSS). Here only the WOTS+C chain-recovery stage: maximum remaining steps per chain is exactly in {1,2,3} at both target sums, totals constant 59/64, every depth attained, anchored to Codeword.decode/decodeDigest outputs. Different quantity and conclusion."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #3295 (chain-walk parallel latency, r hash lanes) and open PR #2297 (barrier-layered width-depth rounds)",
+      "relationship": "Latency/rounds as a function of lane/processor count. Here no processor model: the intrinsic depth spectrum of the encoding itself (maximum of 3 - e i) is classified exactly with attainability, for both schemes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #4118 (WOTS+C level-profile frontier)",
+      "relationship": "Ranges for counts of digits at each level. Here the maximum remaining-step count spectrum {1,2,3} with constant total work 59/64 and forced saturated/almost-saturated chain, stated for decode/decodeDigest outputs; level counts are not reproved."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #4471 (subset-work frontier for WOTS+C codewords)",
+      "relationship": "Attainable partial work totals over subsets of chains. Here whole-encoding total remaining steps (constant) and maximum per-chain remaining steps (depth), a different statistic."
+    }
+  ],
+  "research_direction": "Verifier work/depth exactness for hash-based PQ signatures: constant chain-recovery work, sharp parallel-depth spectrum.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement: Codeword.decode, targetSum 133, Verification.recoverChain",
+        "authors": [
+          "leanEthereum/leanVM"
+        ],
+        "relationship": "Pinned definitions the root statement anchors to: LeanXmss.Encoding, LeanXmss.targetSum, LeanXmss.Codeword.decode; recoverChain walks chainLength - 1 - digit = 3 - digit further steps.",
+        "priority_evidence": "LeanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in post-quantum-signatures Policy v7 libraries."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement: TargetSum.decodeDigest, targetSum 128, Verification.recoverChain",
+        "authors": [
+          "leanEthereum/leanVM"
+        ],
+        "relationship": "Pinned definitions the root statement anchors to: Sphincs.Encoding, Sphincs.targetSum, Sphincs.TargetSum.decodeDigest.",
+        "priority_evidence": "LeanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 pinned in post-quantum-signatures Policy v7 libraries."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-24: GitHub search/issues repo:MuncleUscles/post-quantum-signatures 'recovery depth spectrum' 1 (#385 closed, distinct), 'parallel chain recovery depth' 0, 'remaining steps codeword' 8 (nearest #4471 open subset-work, #3915 closed counter search), 'critical path leanXMSS verify' 6 (#1572 closed unmerged permutation depth, #3295 closed parallel latency, #2297 open width-depth, all disclosed); novelty_index remaining-steps/depth/makespan phrases 0 hits in track; ledger grep recovery-depth/depth-spectrum/remaining-step 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-recovery-depth-spectrum-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/wots-c-recovery-depth-spectrum-exact-frontier.json --lean) on RecoveryDepth.result; Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, depth-spectrum/total-work proof, Lean formalization."
+  },
+  "limitations": "Depth counts dependent WOTS+C chain steps in the recovery stage only (maximum of 3 - e i over 64 chains); Keccak permutations inside a hash step, message-digest/leaf/tree-fold stages, processor limits, and scheduling are out of scope. Attainability is at the target-sum encoding level; which depths a concrete digest's decode output realizes depends on the hash and is not claimed."
+}
